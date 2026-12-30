@@ -5,207 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12263f">
 <title>Risk Management · امتحان تجريبي</title>
-<style>
-  :root{
-    --navy:#12263f;
-    --navy-soft:#1d3a5c;
-    --green:#0f7a56;
-    --green-soft:#e6f4ee;
-    --red:#b3261e;
-    --red-soft:#fdecea;
-    --ink:#16212e;
-    --muted:#5b6b7c;
-    --line:#dfe5ec;
-    --bg:#f2f5f8;
-    --card:#ffffff;
-    --radius:16px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
-    font-size:16px;
-    line-height:1.55;
-    min-height:100vh;
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    color:var(--navy);font-weight:700;letter-spacing:.2px;
-    margin-bottom:14px;
-  }
-  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:0 0 auto}
-  .brand span.en{font-family:"Segoe UI",Arial,sans-serif;direction:ltr}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;box-shadow:0 1px 2px rgba(18,38,63,.04);
-  }
-  h1{font-size:22px;line-height:1.35;margin:0 0 6px;color:var(--navy)}
-  h2{font-size:18px;margin:0 0 10px;color:var(--navy)}
-  p{margin:0 0 12px}
-  .muted{color:var(--muted);font-size:14px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
-  .stat{
-    flex:1 1 120px;background:#f7f9fb;border:1px solid var(--line);border-radius:12px;
-    padding:10px 12px;text-align:center;
-  }
-  .stat b{display:block;font-size:20px;color:var(--navy);font-family:"Segoe UI",Arial,sans-serif}
-  .stat small{color:var(--muted);font-size:12.5px}
-  .label{font-weight:600;color:var(--navy);margin:0 0 8px;font-size:15px}
-  .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-  .chip{
-    border:1px solid var(--line);background:#fff;color:var(--navy);
-    border-radius:999px;padding:10px 4px;font-size:14.5px;font-weight:600;cursor:pointer;
-    font-family:inherit;text-align:center;white-space:nowrap;
-  }
-  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-  .btn{
-    display:block;width:100%;border:0;border-radius:12px;padding:14px 18px;
-    font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;
-  }
-  .btn-primary{background:var(--green);color:#fff}
-  .btn-primary:active{background:#0c6346}
-  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
-  .btn-small{width:auto;padding:10px 14px;font-size:14.5px;border-radius:10px}
-  .row{display:flex;gap:10px}
-  .row > *{flex:1}
-
-  /* exam header */
-  .bar{
-    position:sticky;top:0;z-index:20;background:rgba(242,245,248,.94);
-    backdrop-filter:blur(6px);padding:10px 0 8px;margin:-18px -16px 12px;padding-inline:16px;
-    border-bottom:1px solid var(--line);
-  }
-  .bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .counter{font-weight:700;color:var(--navy);font-size:15px}
-  .counter b{font-family:"Segoe UI",Arial,sans-serif}
-  .timer{
-    font-family:"Segoe UI",Arial,sans-serif;font-weight:700;font-size:16px;
-    background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;direction:ltr;
-  }
-  .timer.warn{background:var(--red)}
-  .track{height:6px;background:#dde4ec;border-radius:999px;overflow:hidden}
-  .track i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .2s}
-
-  /* question */
-  .qnum{font-size:13px;color:var(--muted);margin-bottom:6px}
-  .qtext{
-    direction:ltr;text-align:left;font-size:18px;line-height:1.45;font-weight:600;color:var(--ink);
-    margin:0 0 16px;
-  }
-  .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{
-    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;direction:ltr;
-    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
-    font-size:16px;line-height:1.4;color:var(--ink);cursor:pointer;font-family:inherit;
-    transition:border-color .12s,background .12s;
-  }
-  .opt:hover{border-color:#c3d0de}
-  .opt .badge{
-    flex:0 0 26px;height:26px;border-radius:8px;background:#eef2f7;color:var(--navy);
-    font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;
-    font-family:"Segoe UI",Arial,sans-serif;
-  }
-  .opt .txt{flex:1}
-  .opt[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
-  .opt[aria-pressed="true"] .badge{background:var(--green);color:#fff}
-  .opt.correct{border-color:var(--green);background:var(--green-soft)}
-  .opt.correct .badge{background:var(--green);color:#fff}
-  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
-  .opt.wrong .badge{background:var(--red);color:#fff}
-  .opt .tick{color:var(--green);font-weight:700;margin-inline-start:auto;flex:0 0 auto}
-  .opt .mine{color:var(--muted);font-size:12.5px;margin-inline-start:auto;flex:0 0 auto;white-space:nowrap}
-  .nav{display:flex;gap:10px;margin-top:18px;align-items:stretch}
-  .nav .btn{flex:1}
-  #allq{flex:0 0 auto;white-space:nowrap;font-size:14px;padding-inline:12px}
-  .nav .btn:disabled{opacity:.45;cursor:default}
-  .linkbtn{
-    background:none;border:0;color:var(--navy);font-family:inherit;font-size:14.5px;
-    font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 4px;
-  }
-
-  /* modal */
-  .modal{
-    position:fixed;inset:0;background:rgba(18,38,63,.45);display:none;
-    align-items:center;justify-content:center;padding:18px;z-index:50;
-  }
-  .modal.open{display:flex}
-  .sheet{
-    background:#fff;border-radius:18px;padding:20px;width:100%;max-width:520px;
-    max-height:85vh;overflow:auto;
-  }
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;margin:14px 0 16px}
-  .cell{
-    border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 0;
-    font-family:"Segoe UI",Arial,sans-serif;font-weight:600;font-size:14px;color:var(--navy);cursor:pointer;
-  }
-  .cell.done{background:var(--green-soft);border-color:#bfe0d1;color:var(--green)}
-  .cell.now{outline:2px solid var(--navy);outline-offset:1px}
-
-  /* results */
-  .score{
-    display:flex;flex-direction:column;align-items:center;gap:4px;
-    padding:18px 0 6px;
-  }
-  .ring{
-    width:132px;height:132px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:conic-gradient(var(--green) calc(var(--p)*1%),#e4eaf1 0);
-    position:relative;
-  }
-  .ring::after{
-    content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;
-  }
-  .ring span{
-    position:relative;z-index:1;font-family:"Segoe UI",Arial,sans-serif;font-weight:700;
-    font-size:30px;color:var(--navy);
-  }
-  .verdict{font-weight:700;color:var(--navy);font-size:17px;margin-top:6px}
-  .review{margin-top:18px;display:flex;flex-direction:column;gap:12px}
-  .rev{
-    border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
-  }
-  .rev .qtext{font-size:16px;margin-bottom:10px}
-  .rev .tag{
-    display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;
-    margin-bottom:8px;font-family:inherit;
-  }
-  .tag.bad{background:var(--red-soft);color:var(--red)}
-  .tag.blank{background:#eef2f7;color:var(--muted)}
-  .tag.ok{background:var(--green-soft);color:var(--green)}
-  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;direction:ltr}
-  @media (max-width:400px){
-    .qtext{font-size:17px}
-    .opt{font-size:15.5px}
-    .wrap{padding:14px 12px 32px}
-    .bar{margin:-14px -12px 10px;padding-inline:12px}
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="wrap">
   <div class="brand"><span class="dot"></span><span class="en">Risk Management · Mock Exam</span></div>
 
+  <!-- IDENTITY -->
+  <section id="screen-identity" class="card" style="display:none">
+    <h1>انت مين؟</h1>
+    <p class="muted">اكتب اسمك أو النيك نيم واختار أفاتار. مش محتاج تسجيل دخول، والموقع هيفضل فاكرك على الجهاز ده.</p>
+    <label class="label" for="name">الاسم</label>
+    <input class="textin" id="name" type="text" maxlength="18" placeholder="مثال: عبدالله" autocomplete="nickname">
+    <p class="label" style="margin-top:16px">اختار أفاتار</p>
+    <div class="avatars" id="avatars"></div>
+    <button class="btn btn-primary" id="save-profile" style="margin-top:18px">يلا نبدأ</button>
+  </section>
+
   <!-- START -->
-  <section id="screen-start" class="card">
-    <h1>امتحان Risk Management التجريبي</h1>
-    <p class="muted">100 سؤال من شيت المراجعة: اختيار من متعدد وصح/غلط. الأسئلة بتيجي عشوائي كل مرة، والوقت بيبدأ أول ما تضغط ابدأ.</p>
-    <div class="stats">
-      <div class="stat"><b>100</b><small>سؤال</small></div>
-      <div class="stat"><b>35</b><small>اختيار من متعدد</small></div>
-      <div class="stat"><b>65</b><small>صح / غلط</small></div>
+  <section id="screen-start" class="card" style="display:none">
+    <div class="hello">
+      <span class="ava" id="hello-ava">🦉</span>
+      <div>
+        <div class="hello-name" id="hello-name">—</div>
+        <button class="linkbtn" id="edit-profile" style="padding:0">تغيير الاسم أو الأفاتار</button>
+      </div>
     </div>
-    <p class="label">اختار وقت الامتحان</p>
-    <div class="chips" id="chips" role="group" aria-label="وقت الامتحان">
-      <button class="chip" data-min="30" aria-pressed="false">30 دقيقة</button>
-      <button class="chip" data-min="45" aria-pressed="false">45 دقيقة</button>
-      <button class="chip" data-min="60" aria-pressed="true">60 دقيقة</button>
-      <button class="chip" data-min="90" aria-pressed="false">90 دقيقة</button>
+    <h1 style="margin-top:14px">امتحان Risk Management</h1>
+    <p class="muted">100 سؤال من شيت المراجعة: اختيار من متعدد وصح/غلط. الأسئلة بتيجي عشوائي كل مرة.</p>
+    <div class="stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div class="stat"><b>100</b><small>سؤال</small></div>
+      <div class="stat"><b>60</b><small>دقيقة</small></div>
+      <div class="stat"><b>100</b><small>درجة</small></div>
     </div>
     <button class="btn btn-primary" id="start">ابدأ الامتحان</button>
-    <p class="muted" style="margin-top:12px;font-size:13px">لو قفلت الصفحة أو عملت ريفريش، الامتحان بيكمّل من نفس المكان والوقت بيفضل ماشي.</p>
+    <p class="muted" style="margin-top:10px;font-size:13px">الوقت 60 دقيقة وبيبدأ أول ما تضغط. لو قفلت الصفحة الامتحان بيكمّل من نفس المكان.</p>
+
+    <div class="boardhead">
+      <h2 style="margin:0">الترتيب</h2>
+      <button class="linkbtn" id="open-board">الترتيب كله</button>
+    </div>
+    <div id="board-mini" class="board"></div>
   </section>
 
   <!-- EXAM -->
@@ -238,21 +78,36 @@
       <div class="score">
         <div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div>
         <div class="verdict" id="verdict"></div>
-        <div class="stats" id="scorestats" style="margin:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+        <div class="stats" id="scorestats" style="margin:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%"></div>
         <div class="muted" id="timeline"></div>
+        <div class="rankline" id="rankline"></div>
       </div>
       <div class="row" style="margin-top:16px">
         <button class="btn btn-primary" id="again">امتحان جديد</button>
+      </div>
+      <div style="text-align:center;margin-top:6px">
+        <button class="linkbtn" id="see-board">شوف الترتيب</button>
       </div>
     </div>
     <h2 style="margin:22px 4px 10px" id="review-title">المراجعة</h2>
     <div class="review" id="review"></div>
   </section>
 
+  <!-- BOARD -->
+  <section id="screen-board" style="display:none">
+    <div class="card">
+      <div class="boardhead" style="margin-top:0">
+        <h1 style="margin:0">الترتيب</h1>
+        <button class="linkbtn" id="board-back">رجوع</button>
+      </div>
+      <p class="muted" style="margin-top:6px">أعلى النتايج من كل اللي دخلوا الموقع. بيتحدّث كل مرة حد يخلّص امتحان.</p>
+      <div id="board-full" class="board"></div>
+    </div>
+  </section>
+
   <p class="foot">Risk Management · 100 questions · from the revision sheet</p>
 </div>
 
-<!-- grid modal -->
 <div class="modal" id="gridmodal">
   <div class="sheet">
     <h2>كل الأسئلة</h2>
@@ -262,10 +117,9 @@
   </div>
 </div>
 
-<!-- submit modal -->
 <div class="modal" id="submitmodal">
   <div class="sheet">
-    <h2 id="submit-title">تسلّم الامتحان؟</h2>
+    <h2>تسلّم الامتحان؟</h2>
     <p id="submit-msg" class="muted"></p>
     <div class="row" style="margin-top:6px">
       <button class="btn btn-ghost" id="cancel-submit">رجعني</button>
@@ -274,294 +128,8 @@
   </div>
 </div>
 
-<script>
-const QUESTIONS = [{"n":1,"t":"mcq","q":"Pure Risk is defined as:","o":["An event that offers no opportunity for gain","The chance that a loss or gain will occur","A diversifiable risk","A probability that increases the chance of a benefit"],"a":0},{"n":2,"t":"mcq","q":"All the following are direct losses except:","o":["A car is stolen","A house is damaged","An apartment requires maintenance after a fire","A business loses $100,000 in a lawsuit"],"a":2},{"n":3,"t":"mcq","q":"Which of the following is NOT a method of treating negative risk?","o":["Accept","Transfer","Share","All of the above are methods"],"a":3},{"n":4,"t":"mcq","q":"A car accident is an example of:","o":["Severe risk","Low-frequency risk","High-severity, high-frequency risk","High-frequency, low-severity risk"],"a":3},{"n":5,"t":"mcq","q":"Which of the following statements is false?","o":["Risk-takers may choose investments with uncertain returns","Risk-averse people are generally willing to accept uncertainty for higher returns","Risk-takers may expect higher risk to offer higher returns","A and B only"],"a":1},{"n":6,"t":"mcq","q":"Which is generally the most direct method of collecting data about actual behaviour?","o":["Direct observation","Interviews","Experiments","Questionnaires"],"a":0},{"n":7,"t":"mcq","q":"A company had 700 workers in each of the past 4 years. During this period, 1,400 workers were injured. What is the annual probability that a particular worker will be injured?","o":["20%","50%","30%","None of the above"],"a":1},{"n":8,"t":"mcq","q":"A hospital had 6,000 workers over 5 years, and 300 workers were injured. What is the probability of injury?","o":["150","100","5%","10%"],"a":2},{"n":9,"t":"mcq","q":"Two hundred injured workers incurred a total cost of $45,000. What is the average severity per injured worker?","o":["$120","$150","$90","$225"],"a":3},{"n":10,"t":"mcq","q":"Which statement is true regarding the importance of risk measurement?","o":["Over-insuring may result in unnecessary costs","Underestimating risk may lead to unbearable costs","It supports decision-making within the insurance industry","All of the above"],"a":3},{"n":11,"t":"mcq","q":"Developing new tests to create a loss-control device in order to collect data is called:","o":["Interviews","Experiments","Questionnaires","Direct observation"],"a":1},{"n":12,"t":"mcq","q":"The full set of objects, people or situations that are the subject of a study is called:","o":["Sample","Population","Culture","Loss frequency"],"a":1},{"n":13,"t":"mcq","q":"Which of the following is an example of high-severity, high-frequency risk?","o":["Car accident","Airplane accident","Liability risk","Shoplifting"],"a":2},{"n":14,"t":"mcq","q":"Which method is most useful for collecting information when exploring a new project and understanding people's needs?","o":["Direct observation","Interviews","Experiments","Questionnaires"],"a":1},{"n":15,"t":"mcq","q":"Risks are commonly measured in terms of:","o":["Pure and speculative","Objective and subjective","Severity and frequency","All of the above"],"a":2},{"n":16,"t":"mcq","q":"Which of the following best describes organizational culture?","o":["Shared values, attitudes, goals and practices","The organization's financial statements only","The formal organizational chart only","The personal goals of the manager only"],"a":0},{"n":17,"t":"mcq","q":"Risk culture mainly influences:","o":["How decisions are made and how risks are considered","The organization's office design","The number of products sold only","Employee salaries only"],"a":0},{"n":18,"t":"mcq","q":"A strong risk culture means that decisions are made:","o":["Without considering possible risks","By considering risk and reward in an informed way","Only by the risk manager","Without consulting employees"],"a":1},{"n":19,"t":"mcq","q":"Which of the following is a characteristic of good risk culture?","o":["Hiding problems","Poor communication","Open communication","Avoiding responsibility"],"a":2},{"n":20,"t":"mcq","q":"Which of the following is a characteristic of poor risk culture?","o":["Accountability","Transparency","Learning from mistakes","Complacency"],"a":3},{"n":21,"t":"mcq","q":"A reactive organization usually:","o":["Identifies issues before they occur","Addresses issues only after they become apparent","Encourages early reporting","Continuously monitors risks"],"a":1},{"n":22,"t":"mcq","q":"Which is an important element in creating a risk-aware culture?","o":["Tone from the top","Hiding information","Avoiding measurement","Discouraging employee involvement"],"a":0},{"n":23,"t":"mcq","q":"Which of the following should be aligned with risk management objectives?","o":["Incentives and rewards","Office decoration","Product colours","Personal preferences"],"a":0},{"n":24,"t":"mcq","q":"What is the first step in improving risk culture?","o":["Prepare an action plan","Assess the current climate","Compare expectations","Ignore survey results"],"a":1},{"n":25,"t":"mcq","q":"After assessing the current climate, the organization should:","o":["Analyze the assessment results","Immediately stop all operations","Ignore employee feedback","Avoid identifying weaknesses"],"a":0},{"n":26,"t":"tf","q":"There is a positive relationship between risk and return, but higher risk does not guarantee higher returns.","o":["True","False"],"a":0},{"n":27,"t":"tf","q":"Employees and pricing strategy may be considered when identifying an organization's strengths and weaknesses.","o":["True","False"],"a":0},{"n":28,"t":"tf","q":"Risk should always be accepted, even if it is negative.","o":["True","False"],"a":1},{"n":29,"t":"tf","q":"Risk may be classified as high, moderate or low in an uncertain environment.","o":["True","False"],"a":0},{"n":30,"t":"tf","q":"Technology risk may be considered a type of business risk.","o":["True","False"],"a":0},{"n":31,"t":"tf","q":"The risk management process can help an organization run its projects more smoothly.","o":["True","False"],"a":0},{"n":32,"t":"tf","q":"Only the risk manager can identify loss exposures.","o":["True","False"],"a":1},{"n":33,"t":"tf","q":"Loss frequency refers to the probable number of losses during a given time period.","o":["True","False"],"a":0},{"n":34,"t":"tf","q":"Risk management involves identifying, analyzing and treating risks.","o":["True","False"],"a":0},{"n":35,"t":"tf","q":"Communication and consultation should take place only after risk treatment.","o":["True","False"],"a":1},{"n":36,"t":"tf","q":"Foreign exchange rate risk is generally classified as a financial or market risk.","o":["True","False"],"a":0},{"n":37,"t":"tf","q":"Inflation risk may be classified as a type of financial risk.","o":["True","False"],"a":0},{"n":38,"t":"tf","q":"Subjective risk depends on a person's judgement or state of mind.","o":["True","False"],"a":0},{"n":39,"t":"tf","q":"Objective risk concerns uncertainty about a person's state of mind.","o":["True","False"],"a":1},{"n":40,"t":"tf","q":"There is only one universally accepted definition of risk.","o":["True","False"],"a":1},{"n":41,"t":"tf","q":"Risk control refers to techniques that reduce the frequency or severity of losses.","o":["True","False"],"a":0},{"n":42,"t":"tf","q":"A risk management platform may make the risk identification process easier.","o":["True","False"],"a":0},{"n":43,"t":"tf","q":"SWOT stands for Strategy, Weakness, Opinion and Threat.","o":["True","False"],"a":1},{"n":44,"t":"tf","q":"Selecting appropriate techniques for treating loss exposures is part of the risk management process.","o":["True","False"],"a":0},{"n":45,"t":"tf","q":"A more flexible response to future challenges is a disadvantage of risk management.","o":["True","False"],"a":1},{"n":46,"t":"tf","q":"Investing in the stock exchange may involve the possibility of either gain or loss.","o":["True","False"],"a":0},{"n":47,"t":"tf","q":"The most important post-loss objective is the survival of the firm.","o":["True","False"],"a":0},{"n":48,"t":"tf","q":"Positive risks may be enhanced, while negative risks should always be eliminated.","o":["True","False"],"a":1},{"n":49,"t":"tf","q":"Inflation risk arises when companies fail to meet their obligations to creditors.","o":["True","False"],"a":1},{"n":50,"t":"tf","q":"Subjective risk is based on measurable variation, while objective risk depends on personal perception.","o":["True","False"],"a":1},{"n":51,"t":"tf","q":"Dynamic risk is generally more difficult to predict than static risk.","o":["True","False"],"a":0},{"n":52,"t":"tf","q":"Static risk affects very few individuals, while dynamic risk always affects large numbers.","o":["True","False"],"a":1},{"n":53,"t":"tf","q":"Speculative risk involves only the possibility of loss and no possibility of gain.","o":["True","False"],"a":1},{"n":54,"t":"tf","q":"Some external risks, such as market and environmental risks, cannot be completely eliminated.","o":["True","False"],"a":0},{"n":55,"t":"tf","q":"Risk identification involves identifying risks that an organization may face in the future.","o":["True","False"],"a":0},{"n":56,"t":"tf","q":"Risk may be either a certain loss or an uncertain loss.","o":["True","False"],"a":1},{"n":57,"t":"tf","q":"Businesses can always completely control risks that are outside their control.","o":["True","False"],"a":1},{"n":58,"t":"tf","q":"The risk management process consists of steps that support continual improvement in decision- making.","o":["True","False"],"a":0},{"n":59,"t":"tf","q":"COVID-19 had a 100% negative risk on society.","o":["True","False"],"a":1},{"n":60,"t":"tf","q":"Organizational culture includes shared values, attitudes, goals and practices.","o":["True","False"],"a":0},{"n":61,"t":"tf","q":"Risk culture has no impact on decision-making within an organization.","o":["True","False"],"a":1},{"n":62,"t":"tf","q":"A strong risk culture ensures that risks and rewards are considered before business decisions are made.","o":["True","False"],"a":0},{"n":63,"t":"tf","q":"Risk culture is the responsibility of the risk manager only.","o":["True","False"],"a":1},{"n":64,"t":"tf","q":"A strong risk-aware culture is essential for successful Enterprise Risk Management (ERM).","o":["True","False"],"a":0},{"n":65,"t":"tf","q":"Poor risk culture may lead to important risks being ignored during decision-making.","o":["True","False"],"a":0},{"n":66,"t":"tf","q":"Open communication is one of the main characteristics of a good risk culture.","o":["True","False"],"a":0},{"n":67,"t":"tf","q":"Employees should avoid taking responsibility for risks and controls.","o":["True","False"],"a":1},{"n":68,"t":"tf","q":"A good risk culture encourages employees to learn more about risk management.","o":["True","False"],"a":0},{"n":69,"t":"tf","q":"Complacency is a characteristic of good risk culture because employees are satisfied with current performance.","o":["True","False"],"a":1},{"n":70,"t":"tf","q":"A reactive organization addresses problems only after they become apparent.","o":["True","False"],"a":0},{"n":71,"t":"tf","q":"Learning from previous mistakes helps organizations improve their risk culture.","o":["True","False"],"a":0},{"n":72,"t":"tf","q":"Poor reflection means that organizations regularly document and share lessons learned from mistakes.","o":["True","False"],"a":1},{"n":73,"t":"tf","q":"Giving too much importance to consensus may lead to slower decision-making.","o":["True","False"],"a":0},{"n":74,"t":"tf","q":"Leadership plays an important role in creating a risk-aware culture.","o":["True","False"],"a":0},{"n":75,"t":"tf","q":"Measuring and monitoring are important elements in creating a risk-aware culture.","o":["True","False"],"a":0},{"n":76,"t":"tf","q":"Incentives and rewards should be aligned with the organization's risk management objectives.","o":["True","False"],"a":0},{"n":77,"t":"tf","q":"Assessing the current organizational climate is the first step in improving risk culture.","o":["True","False"],"a":0},{"n":78,"t":"tf","q":"Preparing an action plan helps organizations address weaknesses identified through risk assessment.","o":["True","False"],"a":0},{"n":79,"t":"tf","q":"A strong risk culture encourages employees to hide problems to protect the organization's reputation.","o":["True","False"],"a":1},{"n":80,"t":"tf","q":"Dynamic risk affects very few individuals, while static risk always affects large numbers","o":["True","False"],"a":1},{"n":81,"t":"mcq","q":"Which of the following is an example of speculative risk?","o":["A house fire","Investing in the stock market","A car accident","Employee injury"],"a":1},{"n":82,"t":"mcq","q":"What does loss frequency measure?","o":["The financial value of each loss","The number of losses during a specific period","The total number of employees","The cost of insurance"],"a":1},{"n":83,"t":"mcq","q":"Which of the following is an example of indirect loss?","o":["A machine is damaged by fire","A company loses income because its factory is closed after a fire","A vehicle is stolen","A building is destroyed"],"a":1},{"n":84,"t":"mcq","q":"Which risk treatment technique involves shifting the financial consequences of a risk to another party?","o":["Avoidance","Acceptance","Transfer","Retention"],"a":2},{"n":85,"t":"mcq","q":"Which of the following is an example of a risk control technique?","o":["Installing fire alarms","Ignoring possible losses","Increasing unnecessary expenses","Avoiding risk assessment"],"a":0},{"n":86,"t":"mcq","q":"What is the main purpose of risk identification?","o":["To eliminate all business activities","To identify potential risks that may affect the organization","To increase the organization's expenses","To guarantee profits"],"a":1},{"n":87,"t":"mcq","q":"Which of the following is an external factor that may create business risk?","o":["Employee skills","Organizational structure","Changes in government regulations","Internal communication"],"a":2},{"n":88,"t":"mcq","q":"What does the term \"risk severity\" refer to?","o":["The number of times a loss occurs","The financial impact or size of a potential loss","The number of employees exposed to risk","The probability of making a profit"],"a":1},{"n":89,"t":"mcq","q":"Which of the following is a characteristic of a strong risk-aware culture?","o":["Employees hide mistakes","Managers ignore employee feedback","Employees take responsibility for risks and controls","Risks are considered only after problems occur"],"a":2},{"n":90,"t":"mcq","q":"Why should an organization monitor its risk culture?","o":["To identify changes and areas that need improvement","To avoid employee participation","To eliminate all business decisions","To reduce communication between departments"],"a":0},{"n":91,"t":"tf","q":"Risk avoidance involves deciding not to engage in an activity that creates a particular risk.","o":["True","False"],"a":0},{"n":92,"t":"tf","q":"Loss severity measures how frequently a loss is expected to occur.","o":["True","False"],"a":1},{"n":93,"t":"tf","q":"Risk transfer means that an organization shifts some of the financial consequences of a risk to another party.","o":["True","False"],"a":0},{"n":94,"t":"tf","q":"Direct losses are always greater than indirect losses.","o":["True","False"],"a":1},{"n":95,"t":"tf","q":"Risk assessment helps organizations understand the likelihood and potential impact of risks.","o":["True","False"],"a":0},{"n":96,"t":"tf","q":"A sample includes every member of the population being studied.","o":["True","False"],"a":1},{"n":97,"t":"tf","q":"Interviews can help organizations understand employees' opinions and concerns about risks.","o":["True","False"],"a":0},{"n":98,"t":"tf","q":"A good risk culture encourages employees to report problems openly and honestly.","o":["True","False"],"a":0},{"n":99,"t":"tf","q":"Excessive agreement among employees may reduce critical thinking and challenge during decision-making.","o":["True","False"],"a":0},{"n":100,"t":"tf","q":"Creating a risk-aware culture requires leadership commitment and employee involvement.","o":["True","False"],"a":0}];
-
-const LS = 'riskExam.v1';
-const $ = (id) => document.getElementById(id);
-const LETTERS = ['A','B','C','D'];
-
-let state = null;      // {order:[{n,opts:[{t,ok}]}], answers:{}, idx, endsAt, startedAt, minutes}
-let tick = null;
-
-function shuffle(a){
-  const r = a.slice();
-  for (let i = r.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [r[i], r[j]] = [r[j], r[i]];
-  }
-  return r;
-}
-
-function buildOrder(){
-  return shuffle(QUESTIONS).map(q => {
-    const opts = q.o.map((t, i) => ({ t, ok: i === q.a }));
-    return { n: q.n, type: q.t, q: q.q, opts: q.type === 'tf' ? opts : shuffle(opts) };
-  });
-}
-
-function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){} }
-function load(){ try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e){ return null; } }
-function clear(){ try { localStorage.removeItem(LS); } catch(e){} }
-
-function fmt(ms){
-  ms = Math.max(0, ms);
-  const s = Math.floor(ms / 1000);
-  const m = Math.floor(s / 60);
-  return String(m).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
-}
-
-/* ---------- start ---------- */
-let chosenMin = 60;
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  chosenMin = Number(b.dataset.min);
-  [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
-});
-
-$('start').addEventListener('click', () => {
-  state = {
-    order: buildOrder(),
-    answers: {},
-    idx: 0,
-    startedAt: Date.now(),
-    minutes: chosenMin,
-    endsAt: Date.now() + chosenMin * 60000,
-    finished: false
-  };
-  save();
-  showExam();
-});
-
-/* ---------- exam ---------- */
-function showExam(){
-  $('screen-start').style.display = 'none';
-  $('screen-result').style.display = 'none';
-  $('screen-exam').style.display = '';
-  render();
-  if (tick) clearInterval(tick);
-  tick = setInterval(onTick, 500);
-  onTick();
-}
-
-function onTick(){
-  if (!state || state.finished) return;
-  const left = state.endsAt - Date.now();
-  const t = $('timer');
-  t.textContent = fmt(left);
-  t.classList.toggle('warn', left <= 5 * 60000);
-  if (left <= 0) finish(true);
-}
-
-function render(){
-  const item = state.order[state.idx];
-  $('c-now').textContent = String(state.idx + 1);
-  $('q-kind').textContent = item.type === 'tf' ? 'صح / غلط' : 'اختيار من متعدد';
-  $('q-text').textContent = item.q;
-  const answered = Object.keys(state.answers).length;
-  $('prog').style.width = (answered / state.order.length * 100) + '%';
-  $('prev').disabled = state.idx === 0;
-  $('next').disabled = state.idx === state.order.length - 1;
-
-  const box = $('q-opts');
-  box.innerHTML = '';
-  const picked = state.answers[item.n];
-  item.opts.forEach((o, i) => {
-    const b = document.createElement('button');
-    b.className = 'opt';
-    b.type = 'button';
-    b.setAttribute('aria-pressed', picked === i ? 'true' : 'false');
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = item.type === 'tf' ? (i === 0 ? 'T' : 'F') : LETTERS[i];
-    const txt = document.createElement('span');
-    txt.className = 'txt';
-    txt.textContent = o.t;
-    b.append(badge, txt);
-    b.addEventListener('click', () => {
-      state.answers[item.n] = i;
-      save();
-      render();
-      if (state.idx < state.order.length - 1) setTimeout(() => {
-        if (state && !state.finished && state.answers[item.n] === i){
-          state.idx++;
-          save();
-          render();
-          window.scrollTo({top:0, behavior:'smooth'});
-        }
-      }, 220);
-    });
-    box.appendChild(b);
-  });
-}
-
-$('prev').addEventListener('click', () => { if (state.idx > 0){ state.idx--; save(); render(); window.scrollTo({top:0}); }});
-$('next').addEventListener('click', () => { if (state.idx < state.order.length - 1){ state.idx++; save(); render(); window.scrollTo({top:0}); }});
-
-/* grid */
-function renderGrid(){
-  const g = $('grid');
-  g.innerHTML = '';
-  state.order.forEach((it, i) => {
-    const c = document.createElement('button');
-    c.className = 'cell';
-    c.type = 'button';
-    c.textContent = String(i + 1);
-    if (state.answers[it.n] !== undefined) c.classList.add('done');
-    if (i === state.idx) c.classList.add('now');
-    c.addEventListener('click', () => {
-      state.idx = i; save();
-      $('gridmodal').classList.remove('open');
-      render();
-      window.scrollTo({top:0});
-    });
-    g.appendChild(c);
-  });
-}
-$('allq').addEventListener('click', () => { renderGrid(); $('gridmodal').classList.add('open'); });
-$('closegrid').addEventListener('click', () => $('gridmodal').classList.remove('open'));
-$('gridmodal').addEventListener('click', e => { if (e.target === $('gridmodal')) $('gridmodal').classList.remove('open'); });
-
-/* submit */
-$('submit').addEventListener('click', () => {
-  const blank = state.order.length - Object.keys(state.answers).length;
-  $('submit-msg').textContent = blank === 0
-    ? 'جاوبت على كل الأسئلة. تسلّم وتشوف النتيجة؟'
-    : 'فاضل ' + blank + ' سؤال من غير إجابة. تسلّم برضه؟';
-  $('submitmodal').classList.add('open');
-});
-$('cancel-submit').addEventListener('click', () => $('submitmodal').classList.remove('open'));
-$('confirm-submit').addEventListener('click', () => { $('submitmodal').classList.remove('open'); finish(false); });
-
-/* ---------- finish ---------- */
-function finish(auto){
-  if (!state || state.finished) return;
-  state.finished = true;
-  state.usedMs = Math.min(Date.now() - state.startedAt, state.minutes * 60000);
-  state.auto = !!auto;
-  save();
-  if (tick) clearInterval(tick);
-  showResult();
-}
-
-function showResult(){
-  $('screen-start').style.display = 'none';
-  $('screen-exam').style.display = 'none';
-  $('screen-result').style.display = '';
-
-  let right = 0, wrong = 0, blank = 0;
-  state.order.forEach(it => {
-    const a = state.answers[it.n];
-    if (a === undefined) { blank++; return; }
-    if (it.opts[a] && it.opts[a].ok) right++; else wrong++;
-  });
-  const total = state.order.length;
-  const pct = Math.round(right / total * 100);
-
-  $('ring').style.setProperty('--p', pct);
-  $('pct').textContent = pct + '%';
-  $('verdict').textContent = pct >= 85 ? 'ممتاز، جاهز للامتحان'
-    : pct >= 70 ? 'كويس، محتاج مراجعة سريعة'
-    : pct >= 50 ? 'نص نص، راجع الغلطات'
-    : 'محتاج تراجع الشيت تاني';
-  const st = $('scorestats');
-  st.innerHTML = '';
-  [['صح', right], ['غلط', wrong], ['مش متجاوب', blank]].forEach(function(pair){
-    const d = document.createElement('div');
-    d.className = 'stat';
-    const b = document.createElement('b');
-    b.textContent = String(pair[1]);
-    const sm = document.createElement('small');
-    sm.textContent = pair[0];
-    d.append(b, sm);
-    st.appendChild(d);
-  });
-  const mins = Math.floor(state.usedMs / 60000), secs = Math.floor((state.usedMs % 60000) / 1000);
-  $('timeline').textContent = (state.auto ? 'الوقت خلص، التسليم اتعمل لوحده · ' : '') + 'الوقت اللي خدته ' + mins + ' دقيقة و' + secs + ' ثانية';
-
-  const rev = $('review');
-  rev.innerHTML = '';
-  const items = state.order.filter(it => {
-    const a = state.answers[it.n];
-    return a === undefined || !(it.opts[a] && it.opts[a].ok);
-  });
-  $('review-title').textContent = items.length === 0 ? 'كل الإجابات صح 🎉' : 'راجع الغلط (' + items.length + ')';
-  if (items.length === 0){
-    $('review-title').textContent = 'كل الإجابات صح';
-    return;
-  }
-  items.forEach(it => {
-    const a = state.answers[it.n];
-    const d = document.createElement('div');
-    d.className = 'rev';
-    const tag = document.createElement('span');
-    tag.className = 'tag ' + (a === undefined ? 'blank' : 'bad');
-    tag.textContent = a === undefined ? 'مش متجاوب' : 'إجابتك غلط';
-    const ql = document.createElement('div');
-    ql.className = 'qnum';
-    ql.textContent = 'سؤال ' + it.n;
-    const q = document.createElement('p');
-    q.className = 'qtext';
-    q.textContent = it.q;
-    d.append(tag, ql, q);
-    const opts = document.createElement('div');
-    opts.className = 'opts';
-    it.opts.forEach((o, i) => {
-      const row = document.createElement('div');
-      row.className = 'opt';
-      const badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.textContent = it.type === 'tf' ? (i === 0 ? 'T' : 'F') : LETTERS[i];
-      const txt = document.createElement('span');
-      txt.className = 'txt';
-      txt.textContent = o.t;
-      row.append(badge, txt);
-      if (o.ok){
-        row.classList.add('correct');
-        const t = document.createElement('span');
-        t.className = 'tick';
-        t.textContent = '✓';
-        row.appendChild(t);
-      } else if (a === i){
-        row.classList.add('wrong');
-        const m = document.createElement('span');
-        m.className = 'mine';
-        m.textContent = 'إجابتك';
-        row.appendChild(m);
-      }
-      opts.appendChild(row);
-    });
-    d.appendChild(opts);
-    rev.appendChild(d);
-  });
-  window.scrollTo({top:0});
-}
-
-$('again').addEventListener('click', () => {
-  clear();
-  state = null;
-  if (tick) clearInterval(tick);
-  $('screen-result').style.display = 'none';
-  $('screen-start').style.display = '';
-  window.scrollTo({top:0});
-});
-
-/* ---------- resume ---------- */
-(function boot(){
-  const saved = load();
-  if (saved && saved.order && saved.order.length){
-    state = saved;
-    if (state.finished){
-      state.usedMs = state.usedMs || (state.minutes * 60000);
-      showResult();
-    } else if (state.endsAt - Date.now() <= 0){
-      finish(true);
-    } else {
-      showExam();
-    }
-  }
-})();
-</script>
+<script src="questions.js"></script>
+<script src="board.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
